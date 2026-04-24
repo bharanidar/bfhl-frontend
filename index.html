@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>BFHL API Tester 🚀</h2>
+  <button onclick="sendData()">Send</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function sendData() {
+      const res = await fetch("https://bfhl-api-vdjl.onrender.com/bfhl", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: ["A->B"] })
+      });
+      const data = await res.json();
+      document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
